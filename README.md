@@ -1,0 +1,123 @@
+﻿# Playwr-ght
+
+# Instagram Test Automation
+
+Bu proje, Playwright kullanarak Instagram'da otomatik mesaj gönderme testini gerçekleştiren bir test otomasyonu projesidir.
+
+## Özellikler
+
+- Instagram'a otomatik giriş yapma
+- Belirtilen kullanıcıya mesaj gönderme
+- Mesaj sayısı doğrulama ve raporlama
+- Detaylı konsol logları ile test süreci takibi
+- Ortam değişkenleri ile güvenli kimlik bilgisi yönetimi
+
+## Kurulum
+
+1. Depoyu klonlayın:
+```bash
+git clone https://github.com/rdvankck/PlayWright.git
+cd PlayWright
+```
+
+2. Bağımlılıkları yükleyin:
+```bash
+npm install
+```
+
+3. Playwright tarayıcılarını yükleyin:
+```bash
+npx playwright install
+```
+
+## Yapılandırma
+
+`.env` dosyası oluşturun ve aşağıdaki değişkenleri tanımlayın:
+
+```env
+INSTA_USERNAME=your_instagram_username
+INSTA_PASSWORD=your_instagram_password
+INSTA_RECIPIENT=recipient_username
+```
+
+**Güvenlik Notu:** `.env` dosyası `.gitignore` dosyasında yer almaktadır ve git deposuna dahil edilmeyecektir.
+
+## Kullanım
+
+Testi çalıştırmak için:
+
+```bash
+npx playwright test instagram.test.js
+```
+
+### Test Süreci
+
+Test aşağıdaki adımları takip eder:
+
+1. **Giriş**: Instagram giriş sayfasına gider ve kullanıcı bilgileri ile giriş yapar
+2. **Mesajlar**: Direct Messages (DM) sayfasına yönlenir
+3. **Sayım**: Mevcut mesaj sayısını kaydeder
+4. **Mesaj Gönderme**: Belirtilen alıcıya timestamp içeren bir mesaj gönderir
+5. **Doğrulama**: 
+   - Mesajın gönderildiğini doğrular
+   - Mesaj sayısındaki değişimi kontrol eder
+   - Detaylı rapor çıkarır
+
+## Test Çıktısı
+
+Test çalışırken aşağıdaki bilgileri konsola yazdırır:
+
+- 📨 Başlangıç ve güncel mesaj sayıları
+- 📊 Mesaj sayısı değişimi
+- ✅ Başarılı operasyonlar
+- ⚠️ Uyarılar
+- ❌ Hatalar
+
+## Teknik Detaylar
+
+### Kullanılan Teknolojiler
+
+- **Playwright**: Web otomasyonu ve testing
+- **Node.js**: JavaScript runtime
+- **dotenv**: Ortam değişkenleri yönetimi
+
+### Dosya Yapısı
+
+```
+├── instagram.test.js    # Ana test dosyası
+├── package.json         # Proje bağımlılıkları
+├── .env                 # Ortam değişkenleri (oluşturulmalı)
+├── .gitignore          # Git ignore kuralları
+└── test-results/       # Test sonuçları (otomatik oluşturulur)
+```
+
+### Test Özellikleri
+
+- **Slow Mode**: Test yavaş modda çalışır (`test.slow()`)
+- **Error Handling**: Robust hata yakalama ve alternatif yollar
+- **Wait Strategies**: Çeşitli bekleme stratejileri kullanır
+- **Element Selection**: Güvenilir CSS selektörleri ve text tabanlı seçim
+
+## Sorun Giderme
+
+### Yaygın Sorunlar
+
+1. **Giriş Yapamama**: Instagram'ın güvenlik önlemleri nedeniyle bot tespiti
+2. **Element Bulunamama**: Instagram arayüzündeki değişiklikler
+3. **Mesaj Sayısı Değişmemesi**: Mevcut sohbet geçmişi veya arayüz gecikmesi
+
+### Çözüm Önerileri
+
+- Instagram hesabınızın two-factor authentication kapalı olduğundan emin olun
+- Test öncesi manuel olarak Instagram'a giriş yapıp güvenlik kontrollerini geçin
+- Network gecikmeleri için timeout değerlerini artırın
+
+## Güvenlik
+
+- Kimlik bilgileri `.env` dosyasında saklanır
+- `.env` dosyası git deposuna dahil edilmez
+- Test mesajları timestamp ile işaretlenir
+
+## Lisans
+
+Bu proje ISC lisansı altında lisanslanmıştır.
